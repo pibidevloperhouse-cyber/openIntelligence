@@ -1,0 +1,17 @@
+# Open Intelligence backup and recovery
+
+The ZIP contains a PostgreSQL custom-format logical dump, the bytes of every ordinary Supabase Storage object, and a manifest mapping archive entries to bucket names and original paths. It contains private student and account data. Store it in access-controlled, encrypted storage. Static files shipped in the website come from the matching application checkout. Third-party hosted resources are recorded as links. Retain deployment secrets, project configuration, extension keys and custom database role definitions separately.
+
+## Download from Admin → Overview
+
+Sign in using a database admin account or the configured admin password. The shared default login has no export permission. The Next.js Node server needs Python 3.8+, PostgreSQL client tools compatible with the database version, private temporary disk space and enough request time for the complete download. Set `BACKUP_PYTHON` or `BACKUP_PG_BIN` if the executables are outside PATH. Configure `DIRECT_URL` (direct or session-mode connection), `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for the same project.
+
+## Recover into an isolated project
+
+1. Use a trusted ZIP and the matching application checkout. Run `python scripts/project_backup.py verify backup.zip`. Extract `database.dump` and `manifest.json` into a private recovery directory. Inspect `pg_restore --list database.dump`. The dump preserves student registrations, IDs, relationships, database objects and Auth data. The manifest records file checksums.
+2. Provision a separate Supabase recovery project with matching extensions, roles and PostgreSQL compatibility. Keep email jobs, webhooks and scheduled jobs disabled during rehearsal. Save the archive list with `pg_restore --list --file=recovery.list database.dump`. Review it for the destination. Keep application schemas, table data, sequences, constraints and policies. For already provisioned managed schemas, select required data (including Auth accounts and identities), custom policies and triggers. Omit existing managed definitions, conflicting migration history and Storage object rows and prefix indexes. Keep bucket definitions/data for the uploader. Comment out unwanted list lines with a leading semicolon.
+3. With libpq environment variables pointing to the **isolated destination**, run `pg_restore --exit-on-error --single-transaction --use-list=recovery.list --dbname=postgres database.dump`. Resolve destination incompatibilities before retrying. Verify registration totals and representative IDs against the dump.
+4. Set `RECOVERY_SUPABASE_URL` and `RECOVERY_SERVICE_ROLE_KEY` for that destination and run `python scripts/project_backup.py restore-files backup.zip`. This creates missing objects under their original bucket paths and verifies downloaded bytes. An identical existing file is skipped. A conflict stops the run. For owner-based Storage policies, reconcile object ownership/custom metadata from the original dump by bucket and name. Recheck private-file permissions.
+5. Update absolute source-project URLs stored in the recovered copy to the destination origin. Check student profiles, registration IDs, past-event images, project attachments and sign-in using the recovered app. Review newer live registrations before any production cutover or selective merge.
+
+Supabase explains managed project recovery and settings that require separate configuration in its [backup and restore guide](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore).

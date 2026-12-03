@@ -33,7 +33,7 @@ export async function POST(request) {
 
     // 3. Set a secure httpOnly admin session cookie — completely separate from Supabase
     const cookieStore = await cookies();
-    const session = JSON.stringify({ id: admin.id, email: admin.email, name: admin.name, role: 'ADMIN' });
+    const session = JSON.stringify({ id: admin.id, email: admin.email, name: admin.name, role: 'ADMIN', backupAccess: !usingDefaultCredentials });
     const campaignSession = signWhatsAppAdminSession(session);
     if (!campaignSession) {
       return NextResponse.json({ error: 'Admin session signing is unavailable.' }, { status: 503 });

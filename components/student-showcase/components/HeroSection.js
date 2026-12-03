@@ -376,12 +376,12 @@ export const HeroSection = ({
                 }
                 @keyframes top10SuperPulse {
                   0%, 100% {
-                    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5), 0 0 35px rgba(225, 29, 72, 0.4);
-                    border-color: rgba(251, 191, 36, 0.7);
+                    box-shadow: 0 0 18px rgba(31, 111, 178, 0.45), 0 0 32px rgba(46, 196, 182, 0.35);
+                    border-color: rgba(46, 196, 182, 0.7);
                     transform: scale(1);
                   }
                   50% {
-                    box-shadow: 0 0 35px rgba(245, 158, 11, 0.95), 0 0 65px rgba(244, 63, 94, 0.8), 0 0 90px rgba(251, 191, 36, 0.5);
+                    box-shadow: 0 0 34px rgba(31, 111, 178, 0.9), 0 0 60px rgba(46, 196, 182, 0.8), 0 0 85px rgba(56, 189, 248, 0.45);
                     border-color: #ffffff;
                     transform: scale(1.03);
                   }
@@ -451,23 +451,19 @@ export const HeroSection = ({
                 </a>
               </div>
 
-              {/* Public Registered Student Projects Directory Button (Exact Same Styling & Shimmering Beacon) */}
+              {/* Public Registered Student Projects Directory Button */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
                 <Link
                   href="/registered-students"
-                  className="inline-flex items-center gap-3.5 px-7 py-3.5 md:px-8 md:py-4 rounded-full text-white font-extrabold text-sm md:text-base transition-all duration-300 cursor-pointer shadow-lg hover:scale-[1.02]"
+                  className="inline-flex items-center gap-3.5 px-7 py-3.5 md:px-8 md:py-4 rounded-full text-white font-extrabold text-sm md:text-base transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.02]"
                   style={{
-                    background: 'linear-gradient(115deg, #4f46e5 0%, #7c3aed 35%, #9333ea 70%, #06b6d4 100%)',
-                    backgroundSize: '200% 200%',
-                    border: '1.5px solid rgba(192, 132, 252, 0.9)',
-                    animation: 'registeredSuperPulse 2s ease-in-out infinite, studentGradShimmer 4s ease infinite',
+                    backgroundImage: 'linear-gradient(115deg, #4f46e5 0%, #7c3aed 35%, #9333ea 70%, #06b6d4 100%)',
+                    border: '1.5px solid rgba(192, 132, 252, 0.7)',
                   }}
                 >
-                  {/* Glowing Royal Purple / Electric Cyan Beacon */}
+                  {/* Live Beacon */}
                   <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, flexShrink: 0 }}>
-                    <span style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: '50%', background: '#c084fc', animation: 'liveBeaconWave1 1.6s cubic-bezier(0, 0, 0.2, 1) infinite' }} />
-                    <span style={{ position: 'absolute', width: '100%', height: '100%', borderRadius: '50%', background: '#38bdf8', animation: 'liveBeaconWave2 1.6s cubic-bezier(0, 0, 0.2, 1) infinite 0.5s' }} />
-                    <span style={{ position: 'relative', width: 10, height: 10, borderRadius: '50%', background: 'radial-gradient(circle, #ffffff 35%, #8b5cf6 80%)', animation: 'liveCoreFlash 1.2s ease-in-out infinite' }} />
+                    <span style={{ position: 'relative', width: 10, height: 10, borderRadius: '50%', background: 'radial-gradient(circle, #ffffff 35%, #8b5cf6 80%)' }} />
                   </span>
 
                   <span className="tracking-tight text-white drop-shadow-sm">👥 Registered Student Projects</span>
@@ -483,22 +479,31 @@ export const HeroSection = ({
                       backdropFilter: 'blur(4px)',
                       border: '1px solid rgba(255, 255, 255, 0.7)',
                       color: '#ffffff',
-                      animation: 'badgeGlowPulse 1.4s infinite ease-in-out',
                       lineHeight: 1.2,
                     }}
                   >
                     LIVE DIRECTORY
                   </span>
 
-                  <span style={{ animation: 'arrowNudgeAnim 1.5s infinite ease-in-out', display: 'inline-block' }} className="text-lg leading-none font-bold">&rarr;</span>
+                  <span className="text-lg leading-none font-bold">&rarr;</span>
                 </Link>
 
                 {isFinalTop10Published && (
                   <Link href="/top-10"
-                    className="inline-flex items-center gap-3 rounded-full border border-amber-200 bg-linear-to-r from-orange-500 to-rose-600 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/30 transition-shadow hover:shadow-xl md:text-base">
+                    className="inline-flex items-center gap-3 rounded-full border border-[#2ec4b6]/70 px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:scale-[1.03] md:text-base"
+                    style={{
+                      backgroundImage: 'linear-gradient(135deg, #1f6fb2 0%, #2ec4b6 50%, #0ea5e9 100%)',
+                      backgroundSize: '200% 200%',
+                      animation: 'top10SuperPulse 2s ease-in-out infinite, studentGradShimmer 4s ease infinite',
+                    }}>
                     <span>🏆 Top 10 Leaderboard</span>
-                    <span className="rounded-full border border-white/60 bg-white/20 px-2 py-0.5 text-[10px] font-bold">FEATURED</span>
-                    <span aria-hidden="true">→</span>
+                    <span
+                      className="rounded-full border border-white/70 bg-white/25 px-2 py-0.5 text-[10px] font-bold"
+                      style={{ animation: 'badgeGlowPulse 1.4s infinite ease-in-out' }}
+                    >
+                      FEATURED
+                    </span>
+                    <span aria-hidden="true" style={{ animation: 'arrowNudgeAnim 1.5s infinite ease-in-out', display: 'inline-block' }}>→</span>
                   </Link>
                 )}
 

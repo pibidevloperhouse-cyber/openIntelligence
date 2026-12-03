@@ -187,9 +187,7 @@ export default function Top10ShowcasePage() {
               <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 Top 10 Student Innovations
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
-                Explore finalist prototypes and their technical architectures. Use the voting link sent to the registered project contact to vote.
-              </p>
+              
             </div>
 
             {/* Live Competition Metrics & Status */}

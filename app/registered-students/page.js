@@ -517,7 +517,7 @@ Proud to be recognized as an Open Intelligence Builder!
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
             <div className="max-w-2xl min-w-0">
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <h1 className="text-xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-tight">
                   Registered Student Innovators
                 </h1>
@@ -526,10 +526,6 @@ Proud to be recognized as an Open Intelligence Builder!
                   <span>{loading ? '...' : (projects.length || displayStats.totalProjects || 0)} Registered Teams</span>
                 </span>
               </div>
-
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Meet all the registered student innovators, co-engineering teams, and collegiate prototypes participating in the 2026 National Innovation Showcase.
-              </p>
             </div>
 
             {/* Action Buttons */}
@@ -548,8 +544,8 @@ Proud to be recognized as an Open Intelligence Builder!
                   href="/top-10"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl sm:rounded-2xl text-white font-extrabold text-xs sm:text-sm transition-all shadow-md active:scale-95 hover:opacity-95 hover:scale-[1.02] cursor-pointer animate-in fade-in"
                   style={{
-                    background: 'linear-gradient(135deg, #f59e0b, #ea580c)',
-                    boxShadow: '0 4px 14px rgba(245, 158, 11, 0.4)',
+                    backgroundImage: 'linear-gradient(135deg, #1f6fb2, #2ec4b6)',
+                    boxShadow: '0 4px 14px rgba(31, 111, 178, 0.4)',
                   }}
                 >
                   <span>🏆 Top 10 Leaderboard</span>

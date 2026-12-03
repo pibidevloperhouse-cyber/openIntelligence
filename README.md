@@ -22,6 +22,8 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Admin registration editing
 
+For private database and file exports, see the [admin backup and recovery guide](scripts/backup-recovery.md).
+
 With `npm run dev -- --hostname 127.0.0.1`, open `http://127.0.0.1:3000/admin/login` and sign in with `admin@gmail.com` and `root123`. Use a development Supabase project when testing registration edits.
 
 Sign in using an account in the Supabase `admins` table or configure a server-side admin login. For the configured login, set `ADMIN_PASSWORD` to a unique password of at least 16 characters. Set `ADMIN_EMAIL` to choose the login email, which defaults to `admin@gmail.com`. Keep the password in the server environment.

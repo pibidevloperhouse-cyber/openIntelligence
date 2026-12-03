@@ -1244,6 +1244,10 @@ export default function AdminPage() {
           {/* ── OVERVIEW ─────────────────────────────────────────────────────── */}
           {activeTab === 'overview' && (
             <div>
+              <form method="post" action="/api/admin/backup" style={{ marginBottom: '1.25rem' }}>
+                <Btn type="submit">Download backup ZIP</Btn>
+                <small style={{ display: 'block', marginTop: 6 }}>Includes student registrations, event records and uploaded files. Keep this private archive somewhere secure.</small>
+              </form>
               <div className="overview-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 1fr))', gap: '1rem', marginBottom: '2rem' }}>
                 {[
                   { label: 'Total Resources', value: stats.total || 0, color: '#6366f1', icon: <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg> },
