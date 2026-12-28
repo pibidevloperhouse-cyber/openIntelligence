@@ -678,7 +678,8 @@ export function ApplySection() {
 }
 
 const guideDetails = {
-  cicd: { title: 'CI/CD for Data Engineering' },
+  cicd: { title: 'CI/CD for Data Engineering', pdfUrl: '/cicd.pdf', pdfName: 'CI-CD-Pipeline-for-Data-Engineering.pdf' },
+  'rag-pipeline': { title: 'Real-Time RAG Data Pipeline', pdfUrl: '/rag-pipeline.pdf', pdfName: 'Real-Time-RAG-Data-Pipeline.pdf' },
   cloud: {
     title: 'Cloud & AI Infrastructure',
     subtitle: 'GPU Clusters • Edge • Modern DevOps',
@@ -800,7 +801,7 @@ export function EmpowerSection() {
 
         {/* ── 2. GUIDE TAB (Compact Cards with Guide Cover thumbnail) ───────── */}
         {activeTab === 'guide' && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          <div className="grid md:grid-cols-2 max-w-4xl mx-auto gap-8 mb-16">
             {/* CARD 1: CI/CD for Data Engineering (Click to open full-screen view) */}
             <AnimatedFadeIn delay={0.05} className="h-full">
               <div
@@ -854,81 +855,50 @@ export function EmpowerSection() {
               </div>
             </AnimatedFadeIn>
 
-            {/* CARD 2: Cloud & AI Infrastructure */}
-            <AnimatedFadeIn delay={0.1} className="h-full">
+            {/* CARD 2: Real-Time RAG Data Pipeline (Click to open full-screen view) */}
+            <AnimatedFadeIn delay={0.08} className="h-full">
               <div
-                className="h-full bg-black/20 backdrop-blur-md border border-white/20 hover:border-[#2ec4b6] p-7 rounded-[2rem] hover:bg-black/40 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)] transition-all duration-500 group flex flex-col text-left relative overflow-hidden"
+                className="h-full bg-black/20 backdrop-blur-md border border-white/20 hover:border-[#2ec4b6] p-7 rounded-[2rem] hover:bg-black/40 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)] transition-all duration-500 group flex flex-col text-left relative overflow-hidden cursor-pointer"
               >
-                <button type="button" aria-label="Open Cloud & AI Infrastructure" onClick={() => setActiveGuide('cloud')} className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
-                <div className="w-full h-44 bg-slate-950/60 rounded-2xl overflow-hidden mb-5 flex items-center justify-center p-3 border border-white/10 group-hover:border-[#2ec4b6]/50 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-[#2ec4b6] group-hover:scale-110 transition-transform">
-                    <Cloud className="w-8 h-8" />
+                <button type="button" aria-label="Open Real-Time RAG Data Pipeline" onClick={() => setActiveGuide('rag-pipeline')} className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[#2ec4b6]/10 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:bg-[#2ec4b6]/25 transition-all duration-700"></div>
+
+                <div className="w-full h-44 bg-slate-950/60 rounded-2xl overflow-hidden mb-5 flex items-center justify-center p-2.5 border border-white/10 group-hover:border-[#2ec4b6]/50 transition-all duration-300 shadow-inner relative">
+                  <img
+                    src="/rag-guide-cover.jpg"
+                    alt="Real-Time RAG Data Pipeline for Fresh, Grounded Answers"
+                    className="h-full w-auto max-w-full object-contain rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-2.5">
+                    <span className="text-xs font-semibold text-white bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5 text-[#2ec4b6]" /> Click to Open Full Guide
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white/15 text-white border border-white/20">
-                    Technical Guide
+                  <span className="px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider rounded-full bg-[#2ec4b6]/20 text-[#2ec4b6] border border-[#2ec4b6]/40 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" /> E-Book & Guide
                   </span>
-                  <span className="text-xs text-[#2ec4b6] font-semibold">PiBi Technologies</span>
+                  <span className="text-xs text-white/60 font-medium">8 PAGES</span>
                 </div>
 
                 <h4 className="font-extrabold text-xl mb-2 text-white group-hover:text-[#2ec4b6] transition-colors leading-snug">
-                  Cloud & AI Infrastructure
+                  Real-Time RAG Data Pipeline
                 </h4>
                 <p className="text-xs text-[#2ec4b6] font-bold mb-3 tracking-wide">
-                  GPU Clusters • Edge • Modern DevOps
+                  Ingest | Process | Index | Retrieve
                 </p>
                 <p className="text-white/80 text-sm leading-relaxed mb-6">
-                  Architectural blueprints for scaling Kubernetes GPU clusters, low-latency AI inference, and cloud cost governance.
+                  From streaming data to grounded answers: a production-ready 22-step pipeline with AWS mapping and checklist.
                 </p>
 
                 <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
                   <span className="text-xs text-white/70 font-semibold bg-white/10 px-2.5 py-1 rounded-full">
-                    PiBi Guide
+                    Free PDF Download
                   </span>
-                  <span className="text-sm font-bold text-white flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
-                    Explore Guide &rarr;
-                  </span>
-                </div>
-              </div>
-            </AnimatedFadeIn>
-
-            {/* CARD 3: Enterprise RAG & AI Systems */}
-            <AnimatedFadeIn delay={0.15} className="h-full">
-              <div
-                className="h-full bg-black/20 backdrop-blur-md border border-white/20 hover:border-[#2ec4b6] p-7 rounded-[2rem] hover:bg-black/40 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)] transition-all duration-500 group flex flex-col text-left relative overflow-hidden"
-              >
-                <button type="button" aria-label="Open Enterprise RAG & AI Orchestration" onClick={() => setActiveGuide('rag')} className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
-                <div className="w-full h-44 bg-slate-950/60 rounded-2xl overflow-hidden mb-5 flex items-center justify-center p-3 border border-white/10 group-hover:border-[#2ec4b6]/50 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-[#2ec4b6] group-hover:scale-110 transition-transform">
-                    <Database className="w-8 h-8" />
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="px-3 py-0.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white/15 text-white border border-white/20">
-                    Whitepaper
-                  </span>
-                  <span className="text-xs text-[#2ec4b6] font-semibold">PiBi Technologies</span>
-                </div>
-
-                <h4 className="font-extrabold text-xl mb-2 text-white group-hover:text-[#2ec4b6] transition-colors leading-snug">
-                  Enterprise RAG & AI Orchestration
-                </h4>
-                <p className="text-xs text-[#2ec4b6] font-bold mb-3 tracking-wide">
-                  Retrieval • Guardrails • Scale
-                </p>
-                <p className="text-white/80 text-sm leading-relaxed mb-6">
-                  Production guidelines for building scalable retrieval-augmented generation and autonomous multi-agent pipelines.
-                </p>
-
-                <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-xs text-white/70 font-semibold bg-white/10 px-2.5 py-1 rounded-full">
-                    Online Guide
-                  </span>
-                  <span className="text-sm font-bold text-white flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
-                    Read Online &rarr;
+                  <span className="text-sm font-bold text-[#2ec4b6] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
+                    Open Guide &rarr;
                   </span>
                 </div>
               </div>
@@ -1035,9 +1005,9 @@ export function EmpowerSection() {
             </div>
 
             <div className="flex items-center gap-3">
-              {activeGuide === 'cicd' && <a
-                href="/cicd.pdf"
-                download="CI-CD-Pipeline-for-Data-Engineering.pdf"
+              {selectedGuide.pdfUrl && <a
+                href={selectedGuide.pdfUrl}
+                download={selectedGuide.pdfName}
                 className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-bold text-xs rounded-lg shadow-sm transition-all"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -1079,6 +1049,296 @@ export function EmpowerSection() {
                 </div>
               </div>
             </div>
+          ) : activeGuide === 'rag-pipeline' ? (
+          <>
+            {/* ── TOP SECTION (Matching CI/CD Reader Layout) ──────────────── */}
+            <div>
+              <h1 id="guide-reader-title" className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 mb-8 tracking-tight leading-tight">
+                Real-Time RAG Data Pipeline for Fresh, Grounded Answers
+              </h1>
+
+              <div className="grid md:grid-cols-12 gap-8 lg:gap-14 items-start">
+                {/* Left Column: Book Cover Thumbnail */}
+                <div className="md:col-span-5 flex flex-col items-center sm:items-start">
+                  <div className="w-full max-w-[320px] rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-950">
+                    <img
+                      src="/rag-guide-cover.jpg"
+                      alt="Real-Time RAG Data Pipeline for Fresh, Grounded Answers"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <div className="mt-4 text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    DATA ENGINEERING &nbsp;•&nbsp; PiBi Technologies
+                  </div>
+                </div>
+
+                {/* Right Column: Social Actions, Summary & Download Button */}
+                <div className="md:col-span-7 flex flex-col justify-start">
+                  {/* Like & Bookmark Buttons */}
+                  <div className="flex items-center gap-3 mb-6">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLiked(!liked);
+                        setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
+                      }}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold border transition-all ${liked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                    >
+                      <ThumbsUp className={`w-4 h-4 ${liked ? 'fill-[#0066cc]' : ''}`} />
+                      <span>LIKE</span>
+                      <span className="text-slate-400 font-normal">({likeCount})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setBookmarked(!bookmarked)}
+                      className={`p-2.5 rounded-lg border transition-all ${bookmarked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      title="Bookmark Guide"
+                    >
+                      <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[#0066cc]' : ''}`} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(window.location.href);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                      className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors ml-auto"
+                    >
+                      {copied ? '✓ Link Copied!' : 'Share'}
+                    </button>
+                  </div>
+
+                  {/* Excerpt paragraphs extracted directly from the PDF */}
+                  <div className="space-y-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                    <p>
+                      AI assistants now answer questions about policies, prices, orders and records. That information changes all day. Many assistants use Retrieval-Augmented Generation (RAG), and their knowledge must keep up with every change.
+                    </p>
+                    <p>
+                      With RAG, the application first searches a knowledge index built from your own data, and then asks a language model to write a reply from what it found. The answer is a <strong>real-time data pipeline</strong> that captures each change, processes only what changed, updates the index, and is monitored continuously.
+                    </p>
+                    <p className="text-slate-600 text-sm md:text-base border-l-4 border-emerald-500 pl-4 py-1 bg-slate-50 rounded-r-lg">
+                      <strong>A confident answer does not mean the answer is up to date.</strong> A normal data pipeline moves data from one place to another. A RAG pipeline has a second job: it must make sure what the assistant can find matches what is true at the source, usually within seconds or minutes.
+                    </p>
+                  </div>
+
+                  {/* Free Download Label + Blue Download Button */}
+                  <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div>
+                      <div className="text-xs text-slate-500 font-semibold mb-2">Free download</div>
+                      <a
+                        href="/rag-pipeline.pdf"
+                        download="Real-Time-RAG-Data-Pipeline.pdf"
+                        className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-extrabold text-sm rounded-lg shadow-md transition-all hover:scale-105 active:scale-95 uppercase tracking-wider"
+                      >
+                        <Download className="w-4 h-4" /> DOWNLOAD PDF
+                      </a>
+                    </div>
+
+                    <div className="sm:self-end">
+                      <a
+                        href="/rag-pipeline.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-lg border border-slate-300 transition-all"
+                      >
+                        <FileText className="w-4 h-4" /> Read Online
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── BOTTOM SECTION (Full 8-Page PDF Breakdown) ──────────────── */}
+            <div className="pt-10 border-t border-slate-200 space-y-10">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-950 mb-3">
+                  The Real-Time RAG Data Pipeline Guide includes:
+                </h2>
+                <p className="italic text-slate-600 text-base md:text-lg leading-relaxed mb-8">
+                  The 22 steps across every layer, explained in order. From streaming data to grounded answers: a production-ready pipeline that keeps knowledge fresh, respects access rules, and is continuously monitored.
+                </p>
+
+                {/* 4 Core Layers + RAG Application Breakdown */}
+                <div className="space-y-6 text-base md:text-lg text-slate-700 leading-relaxed">
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">
+                        Layer A · Data Ingestion — Real-Time Streaming (Steps 1–5):
+                      </strong>{' '}
+                      Captures live changes from Data Sources (databases via CDC, APIs, web/mobile events, documents) using Event Capture (CDC, webhooks, connectors). Events flow through a durable Streaming Layer (Kafka, Pulsar, or Kinesis), undergo Stream Processing (filter, transform, normalize, deduplicate), and pass schema validation as Raw/Processed Events.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">
+                        Layer B · Data Processing & Enrichment (Steps 6–10):
+                      </strong>{' '}
+                      Converts PDFs, web pages, messages, and rows into clean standardized text (Data Normalization), attaches title, source link, owner, update time, and access permissions while masking sensitive PII (Data Enrichment), splits by heading/section with context (Chunking), generates vectors only for changed passages (Embedding Generation), and outputs Processed Chunks with stable IDs.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">
+                        Layer C · Indexing & Storage — Real-Time Updates (Steps 11–13):
+                      </strong>{' '}
+                      Updates both the Vector Index (semantic similarity search) and Keyword Index (exact lexical search for product codes, error numbers, names) inside a Unified Knowledge Index with access control. Uses ordered Upsert / Update / Delete with tombstones so older versions are rejected and deleted content stops appearing immediately.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">
+                        RAG Application — Read Path (Steps 14–16):
+                      </strong>{' '}
+                      Identifies who is asking, embeds the question with the same model, and retrieves permitted passages from the updated index (Step 14). The LLM generates a response strictly from retrieved passages as reference material (Step 15) and returns a Grounded Answer with source links and update times (Step 16).
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">
+                        Layer D · Monitoring, Operations & Reliability (Steps 17–22):
+                      </strong>{' '}
+                      Tracks freshness lag and pipeline health (Observability), catches schema/data drift and empty text (Data Quality), retries failures and isolates bad events in a dead-letter queue (Error Handling), auto-scales workers (Scalability), maintains replicas and checkpoints (Reliability), and enforces retention/archival rules (Lifecycle Management).
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Write Path vs Read Path + Keeping Index Correct */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 className="text-lg font-bold text-slate-900 mb-3">When a Running System Still Gets It Wrong</h3>
+                  <ul className="space-y-2.5 text-sm text-slate-700">
+                    <li><strong>Nightly index rebuild:</strong> A policy changes in the morning, but the old rule is quoted all day.</li>
+                    <li><strong>Document deletion:</strong> The document is gone, but its passages keep appearing.</li>
+                    <li><strong>Event ordering:</strong> An older change arrives late and overwrites newer information.</li>
+                    <li><strong>Search permissions:</strong> A user may see content they are not allowed to see.</li>
+                    <li><strong>Data processing:</strong> Empty or duplicate text lowers the quality of answers.</li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 className="text-lg font-bold text-slate-900 mb-3">Where Real-Time RAG Is Used</h3>
+                  <ul className="space-y-2.5 text-sm text-slate-700">
+                    <li><strong>Customer support:</strong> Policy edits reach the index shortly afterwards for consistent, cited replies.</li>
+                    <li><strong>E-commerce shopping assistant:</strong> Fresh price and stock keep suggestions relevant.</li>
+                    <li><strong>DevOps incident assistance:</strong> Alerts, deployments, and runbooks indexed live during incidents.</li>
+                    <li><strong>Fraud review, Enterprise search, Logistics & Healthcare:</strong> Current, access-safe operational answers.</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* AWS Technology Mapping Grid */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-5 flex items-center gap-2">
+                  <Cloud className="w-5 h-5 text-[#0066cc]" /> Example AWS Technology Mapping & Open-Source Options
+                </h3>
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-xs md:text-sm">
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Change Capture</span>
+                    <span className="font-semibold text-slate-800">AWS DMS • Debezium</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Event Streaming</span>
+                    <span className="font-semibold text-slate-800">Amazon MSK / Kinesis • Kafka / Pulsar</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Stream Processing</span>
+                    <span className="font-semibold text-slate-800">Managed Apache Flink • Flink / Spark</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Embeddings & LLM</span>
+                    <span className="font-semibold text-slate-800">Amazon Bedrock • Self-hosted models</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Vector & Keyword Index</span>
+                    <span className="font-semibold text-slate-800">Amazon OpenSearch Service • OpenSearch</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Monitoring</span>
+                    <span className="font-semibold text-slate-800">Amazon CloudWatch • Prometheus & Grafana</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Production-Readiness Checklist */}
+              <div className="p-6 md:p-8 rounded-2xl bg-blue-50/70 border border-blue-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Production-Readiness Checklist
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Inserts, updates and deletes tested from source to answer</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Changes kept in order; older versions ignored</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Retries and replay do not create duplicates</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Dead-letter queue has an owner and alerts</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Permissions enforced during retrieval & access removal tested</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Sensitive data masked before embedding</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Freshness lag and cost have agreed limits</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Fixed test questions check quality & index can be rebuilt</span>
+                  </div>
+                </div>
+                <p className="mt-4 pt-3 border-t border-blue-200/70 text-xs sm:text-sm font-semibold text-slate-800">
+                  Remember: capture every change. Index it safely. Retrieve with permission. Cite the source. Monitor freshness.
+                </p>
+              </div>
+
+              {/* Bottom Download Card */}
+              <div className="p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <h4 className="text-xl font-bold mb-1">Get the Complete 8-Page PDF Reference</h4>
+                  <p className="text-slate-300 text-sm">Download the full architecture diagram, 22 steps, use cases, AWS mapping, and checklist.</p>
+                </div>
+                <a
+                  href="/rag-pipeline.pdf"
+                  download="Real-Time-RAG-Data-Pipeline.pdf"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-blue-600 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95 shrink-0"
+                >
+                  <Download className="w-4 h-4" /> DOWNLOAD PDF (FREE)
+                </a>
+              </div>
+            </div>
+          </>
           ) : (
           <>
 
