@@ -681,6 +681,7 @@ const guideDetails = {
   cicd: { title: 'CI/CD for Data Engineering', pdfUrl: '/cicd.pdf', pdfName: 'CI-CD-Pipeline-for-Data-Engineering.pdf' },
   'rag-pipeline': { title: 'Real-Time RAG Data Pipeline', pdfUrl: '/rag-pipeline.pdf', pdfName: 'Real-Time-RAG-Data-Pipeline.pdf' },
   'gpu-scheduling': { title: 'GPU Scheduling for AI Infrastructure', pdfUrl: '/gpu-scheduling.pdf', pdfName: 'GPU-Scheduling-for-AI-Infrastructure.pdf' },
+  'infra-cloud-article': { title: 'Infrastructure & Cloud', pdfUrl: '/gpu-scheduling-article.pdf', pdfName: 'GPU-Scheduling-Scaling-AI-Infrastructure.pdf', backLabel: 'Back to Articles' },
   cloud: {
     title: 'Cloud & AI Infrastructure',
     subtitle: 'GPU Clusters • Edge • Modern DevOps',
@@ -732,7 +733,7 @@ export function EmpowerSection() {
   const topics = [
     { title: "AI & Machine Learning", desc: "Explore practical knowledge, research, tools and emerging developments across modern AI and machine learning.", icon: <img src="/11.png" className="w-full h-full object-contain scale-[1.7] grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="AI logo" /> },
     { title: "Data Engineering", desc: "Discover resources on building reliable data systems, analytics platforms and data foundations for AI.", icon: <img src="/22.png" className="w-full h-full object-contain scale-90 grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Data logo" /> },
-    { title: "Infrastructure & Cloud", desc: "Learn about AI infrastructure, cloud platforms, GPUs, edge computing and modern technology operations.", icon: <img src="/33.png" className="w-full h-full object-contain scale-[1.7] grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Cloud logo" /> },
+    { title: "Infrastructure & Cloud", desc: "Learn about AI infrastructure, cloud platforms, GPUs, edge computing and modern technology operations.", guideId: 'infra-cloud-article', icon: <img src="/33.png" className="w-full h-full object-contain scale-[1.7] grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Cloud logo" /> },
     { title: "Digital Transformation", desc: "Explore how AI and emerging technologies are changing businesses, processes and customer experiences.", icon: <img src="/44.png" className="w-full h-full object-contain scale-[1.7] grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Digital logo" /> },
     { title: "Product & Growth", desc: "Find practical insights on building AI products, product strategy, customer adoption and sustainable growth.", icon: <img src="/55.png" className="w-full h-full object-contain scale-[1.7] grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Growth logo" /> },
     { title: "Security & Governance", desc: "Explore resources covering AI security, privacy, governance, compliance and responsible technology.", icon: <img src="/66.png" className="w-full h-full object-contain scale-90 grayscale contrast-[3] invert mix-blend-screen transition-all duration-500 group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]" alt="Security logo" /> },
@@ -789,6 +790,14 @@ export function EmpowerSection() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {topics.map((topic, idx) => (
               <AnimatedFadeIn key={idx} delay={0.1 * idx} className="h-full bg-black/20 backdrop-blur-md border border-white/20 p-8 rounded-[2rem] hover:bg-black/40 hover:border-[#2ec4b6]/50 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.4)] transition-all duration-500 group flex flex-col items-center text-center relative overflow-hidden cursor-pointer">
+                {topic.guideId && (
+                  <button
+                    type="button"
+                    aria-label={`Open ${topic.title}`}
+                    onClick={() => setActiveGuide(topic.guideId)}
+                    className="absolute inset-0 z-20 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                  />
+                )}
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#2ec4b6]/0 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:bg-[#2ec4b6]/20 transition-all duration-700"></div>
                 <div className="w-14 h-14 mx-auto flex items-center justify-center mb-6 text-white group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-500 relative z-10">
                   <div className="w-full h-full drop-shadow-sm transition-colors duration-500">{topic.icon}</div>
@@ -1044,7 +1053,7 @@ export function EmpowerSection() {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-all hover:-translate-x-0.5 active:scale-95"
               >
                 <ArrowLeft className="w-4 h-4 text-slate-700" />
-                <span>Back to Guides</span>
+                <span>{selectedGuide.backLabel || 'Back to Guides'}</span>
               </button>
 
               <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-500">
@@ -1382,6 +1391,359 @@ export function EmpowerSection() {
                 <a
                   href="/rag-pipeline.pdf"
                   download="Real-Time-RAG-Data-Pipeline.pdf"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-blue-600 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95 shrink-0"
+                >
+                  <Download className="w-4 h-4" /> DOWNLOAD PDF (FREE)
+                </a>
+              </div>
+            </div>
+          </>
+          ) : activeGuide === 'infra-cloud-article' ? (
+          <>
+            {/* ── TOP SECTION (Matching Real-Time RAG Reader Layout) ──────── */}
+            <div>
+              <h1 id="guide-reader-title" className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 mb-8 tracking-tight leading-tight">
+                GPU Scheduling &mdash; The Hidden Challenge of Scaling AI Infrastructure
+              </h1>
+
+              <div className="grid md:grid-cols-12 gap-8 lg:gap-14 items-start">
+                {/* Left Column: Book Cover Thumbnail */}
+                <div className="md:col-span-5 flex flex-col items-center sm:items-start">
+                  <div className="w-full max-w-[320px] rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-950">
+                    <img
+                      src="/gpu-scheduling-cover.jpg"
+                      alt="GPU Scheduling — The Hidden Challenge of Scaling AI Infrastructure"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <div className="mt-4 text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    INFRASTRUCTURE &amp; CLOUD &nbsp;•&nbsp; PiBi Technologies
+                  </div>
+                </div>
+
+                {/* Right Column: Social Actions, Intro & Download Button */}
+                <div className="md:col-span-7 flex flex-col justify-start">
+                  {/* Like & Bookmark Buttons */}
+                  <div className="flex items-center gap-3 mb-6">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLiked(!liked);
+                        setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
+                      }}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold border transition-all ${liked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                    >
+                      <ThumbsUp className={`w-4 h-4 ${liked ? 'fill-[#0066cc]' : ''}`} />
+                      <span>LIKE</span>
+                      <span className="text-slate-400 font-normal">({likeCount})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setBookmarked(!bookmarked)}
+                      className={`p-2.5 rounded-lg border transition-all ${bookmarked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      title="Bookmark Article"
+                    >
+                      <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[#0066cc]' : ''}`} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(window.location.href);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                      className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors ml-auto"
+                    >
+                      {copied ? '✓ Link Copied!' : 'Share'}
+                    </button>
+                  </div>
+
+                  {/* Intro paragraphs directly from uploaded document */}
+                  <div className="space-y-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                    <p className="font-semibold text-[#0066cc]">
+                      How engineering teams allocate GPU resources efficiently across multiple AI workloads.
+                    </p>
+                    <p>
+                      Imagine an organization running multiple AI applications. One team is training an LLM, another is deploying a RAG chatbot, and a third is running image-generation models. All these applications require GPU resources.
+                    </p>
+                    <p>
+                      But what happens when every application requests GPU capacity at the same time? Some workloads may remain in a queue, while other GPUs sit underutilized. This is where <strong>GPU Scheduling</strong> becomes an important part of modern AI infrastructure.
+                    </p>
+                    <p className="text-slate-600 text-sm md:text-base border-l-4 border-emerald-500 pl-4 py-1 bg-slate-50 rounded-r-lg">
+                      <strong>What Exactly Is GPU Scheduling?</strong> GPU Scheduling is the process of allocating available GPU resources to AI and machine learning workloads based on their requirements, priority, and available capacity. Think of GPUs as a limited number of seats in a conference hall — every participant needs a seat, but not everyone requires the same amount of space or priority. A scheduler helps decide which workload gets access to which GPU and when.
+                    </p>
+                  </div>
+
+                  {/* Free Download Label + Blue Download Button */}
+                  <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div>
+                      <div className="text-xs text-slate-500 font-semibold mb-2">Free download</div>
+                      <a
+                        href="/gpu-scheduling-article.pdf"
+                        download="GPU-Scheduling-Scaling-AI-Infrastructure.pdf"
+                        className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-extrabold text-sm rounded-lg shadow-md transition-all hover:scale-105 active:scale-95 uppercase tracking-wider"
+                      >
+                        <Download className="w-4 h-4" /> DOWNLOAD PDF
+                      </a>
+                    </div>
+
+                    <div className="sm:self-end">
+                      <a
+                        href="/gpu-scheduling-article.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-lg border border-slate-300 transition-all"
+                      >
+                        <FileText className="w-4 h-4" /> Read Online
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── BOTTOM SECTION (Complete Uploaded Document Content) ────── */}
+            <div className="pt-10 border-t border-slate-200 space-y-10">
+              {/* Why Is GPU Scheduling Important? */}
+              <div>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-950 mb-3">
+                  Why Is GPU Scheduling Important?
+                </h2>
+                <p className="text-slate-700 text-base md:text-lg leading-relaxed mb-5">
+                  Unlike traditional CPU-based workloads, AI workloads can require expensive and limited GPU resources. Without proper scheduling, organizations may face:
+                </p>
+                <div className="grid sm:grid-cols-2 gap-3 text-base text-slate-700">
+                  {[
+                    'Underutilized GPUs',
+                    'Higher infrastructure costs',
+                    'Longer model training queues',
+                    'Slow AI inference responses',
+                    'Resource contention between teams',
+                    'Difficulty scaling AI applications',
+                  ].map((item) => (
+                    <div key={item} className="flex items-start gap-2.5">
+                      <span className="text-emerald-500 text-xl font-black shrink-0 leading-none mt-0.5">&bull;</span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-slate-600 text-sm md:text-base mt-4">
+                  Effective GPU scheduling helps organizations use their available infrastructure more efficiently.
+                </p>
+              </div>
+
+              {/* How Does GPU Scheduling Work? */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                <h3 className="text-xl md:text-2xl font-black text-slate-950 mb-3">
+                  How Does GPU Scheduling Work?
+                </h3>
+                <p className="text-slate-700 text-base leading-relaxed mb-5">
+                  Consider an AI platform with eight available GPUs. Three different workloads are submitted:
+                </p>
+                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm mb-5">
+                  <table className="w-full text-left border-collapse text-sm md:text-base">
+                    <thead>
+                      <tr className="bg-slate-100 text-slate-900 border-b border-slate-200">
+                        <th className="py-3 px-4 font-bold">AI workload</th>
+                        <th className="py-3 px-4 font-bold">GPU requirement</th>
+                        <th className="py-3 px-4 font-bold">Priority</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-slate-700">
+                      <tr>
+                        <td className="py-3 px-4 font-semibold text-slate-900">Customer AI chatbot</td>
+                        <td className="py-3 px-4">2 GPUs</td>
+                        <td className="py-3 px-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">High</span></td>
+                      </tr>
+                      <tr>
+                        <td className="py-3 px-4 font-semibold text-slate-900">LLM training</td>
+                        <td className="py-3 px-4">4 GPUs</td>
+                        <td className="py-3 px-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#0066cc]">Medium</span></td>
+                      </tr>
+                      <tr>
+                        <td className="py-3 px-4 font-semibold text-slate-900">Batch image processing</td>
+                        <td className="py-3 px-4">2 GPUs</td>
+                        <td className="py-3 px-4"><span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Low</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div className="space-y-2 text-sm md:text-base text-slate-700 leading-relaxed">
+                  <p>The scheduler evaluates available resources, workload requirements, and priority before allocating GPUs.</p>
+                  <p>When a workload finishes, its allocated resources become available for other workloads.</p>
+                  <p>This process becomes more complex as the number of AI applications increases.</p>
+                </div>
+              </div>
+
+              {/* Key GPU Scheduling Strategies */}
+              <div>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-950 mb-6">
+                  Key GPU Scheduling Strategies
+                </h2>
+                <div className="space-y-5 text-base md:text-lg text-slate-700 leading-relaxed">
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">&bull;</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">1. Priority-Based Scheduling:</strong>{' '}
+                      Critical workloads receive higher scheduling priority. For example, a customer-facing AI chatbot may need priority over a background model-training job.
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">&bull;</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">2. GPU Sharing:</strong>{' '}
+                      Multiple workloads share GPU resources where the hardware and serving framework support it. This can improve utilization for smaller AI workloads.
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">&bull;</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">3. GPU Partitioning:</strong>{' '}
+                      Technologies such as NVIDIA Multi-Instance GPU (MIG) can divide supported GPUs into isolated hardware instances. This allows multiple suitable workloads to use the same physical GPU.
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">&bull;</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">4. Queue-Based Scheduling:</strong>{' '}
+                      AI workloads wait in a queue until sufficient resources become available. This is particularly useful for model training and batch-processing jobs.
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">&bull;</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">5. Distributed GPU Scheduling:</strong>{' '}
+                      Large AI models may require multiple GPUs across several machines. The scheduler must consider resource availability, network topology, and workload requirements when placing these jobs.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Technologies Used in GPU Scheduling */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
+                <h3 className="text-xl md:text-2xl font-black text-slate-950 flex items-center gap-2">
+                  <Cloud className="w-5 h-5 text-[#0066cc]" /> Technologies Used in GPU Scheduling
+                </h3>
+                <div className="grid md:grid-cols-3 gap-5 text-sm">
+                  <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <h4 className="font-bold text-slate-900 mb-3 text-base">Infrastructure &amp; orchestration</h4>
+                    <ul className="space-y-2 text-slate-700">
+                      <li><strong>Kubernetes</strong> &mdash; Container and workload orchestration.</li>
+                      <li><strong>NVIDIA GPU Operator</strong> &mdash; GPU infrastructure management.</li>
+                      <li><strong>Kueue</strong> &mdash; Kubernetes-native workload queuing.</li>
+                      <li><strong>Volcano</strong> &mdash; Batch and AI workload scheduling.</li>
+                      <li><strong>Slurm</strong> &mdash; High-performance computing job scheduling.</li>
+                    </ul>
+                  </div>
+                  <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <h4 className="font-bold text-slate-900 mb-3 text-base">AWS ecosystem</h4>
+                    <ul className="space-y-2 text-slate-700">
+                      <li><strong>Amazon EC2 GPU Instances</strong> &mdash; GPU-powered compute.</li>
+                      <li><strong>Amazon EKS</strong> &mdash; Container orchestration.</li>
+                      <li><strong>Amazon SageMaker AI</strong> &mdash; Managed model training and inference.</li>
+                    </ul>
+                  </div>
+                  <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <h4 className="font-bold text-slate-900 mb-3 text-base">Monitoring &amp; observability</h4>
+                    <ul className="space-y-2 text-slate-700">
+                      <li>NVIDIA DCGM Exporter</li>
+                      <li>Prometheus</li>
+                      <li>Grafana</li>
+                      <li>Amazon CloudWatch</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* What Should We Monitor? */}
+              <div className="p-6 md:p-8 rounded-2xl bg-blue-50/70 border border-blue-200">
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" /> What Should We Monitor?
+                </h3>
+                <p className="text-sm text-slate-700 mb-4">
+                  GPU infrastructure requires more than traditional CPU and memory monitoring. Engineering teams should track:
+                </p>
+                <div className="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                  {[
+                    'GPU utilization',
+                    'GPU memory consumption',
+                    'GPU temperature and power usage',
+                    'Workload queue waiting time',
+                    'Model inference latency',
+                    'Cost per GPU workload',
+                    'GPU allocation efficiency',
+                  ].map((metric) => (
+                    <div key={metric} className="flex items-center gap-2.5">
+                      <span className="text-emerald-600 font-bold text-base">✓</span>
+                      <span>{metric}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 pt-3 border-t border-blue-200/70 text-xs sm:text-sm text-slate-700">
+                  These metrics help identify whether expensive GPU resources are being used effectively.
+                </p>
+              </div>
+
+              {/* DevOps/MLOps & FinOps */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">Where Do DevOps and MLOps Engineers Fit In?</h3>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    DevOps engineers manage GPU infrastructure, container environments, resource allocation, and monitoring.
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    MLOps engineers optimize model workloads, training jobs, inference performance, and resource requirements.
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    Together, they help organizations balance AI performance, infrastructure availability, and operational costs.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                  <h3 className="text-lg font-bold text-slate-900">GPU Scheduling and FinOps</h3>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    GPU scheduling is also an important part of AI FinOps. Imagine an organization paying for multiple GPUs while only a small portion of their capacity is being used.
+                  </p>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    By improving workload placement, resource sharing, and scheduling policies, teams can reduce unnecessary infrastructure spending.
+                  </p>
+                  <p className="text-sm font-semibold text-slate-900 leading-relaxed">
+                    The goal is not always to purchase more GPUs. Sometimes, the better solution is to use existing GPUs more efficiently.
+                  </p>
+                </div>
+              </div>
+
+              {/* Final Thoughts */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <h3 className="text-xl font-black text-slate-950">Final Thoughts</h3>
+                <p className="text-slate-700 text-base leading-relaxed">
+                  As AI workloads continue to grow, GPU availability and resource management are becoming major infrastructure challenges.
+                </p>
+                <p className="text-slate-700 text-base leading-relaxed">
+                  Building AI platforms is no longer just about deploying models. It is also about understanding how to allocate, monitor, and optimize the resources that power those models.
+                </p>
+                <p className="text-slate-900 font-semibold text-base leading-relaxed">
+                  The future of AI infrastructure is not just about having more GPUs. It&apos;s about using every GPU more intelligently.
+                </p>
+              </div>
+
+              {/* Bottom Download Card */}
+              <div className="p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <h4 className="text-xl font-bold mb-1">Get the Complete PDF Article</h4>
+                  <p className="text-slate-300 text-sm">Download the full GPU Scheduling article with workload table, strategies, technologies, and FinOps insights.</p>
+                </div>
+                <a
+                  href="/gpu-scheduling-article.pdf"
+                  download="GPU-Scheduling-Scaling-AI-Infrastructure.pdf"
                   className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-blue-600 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95 shrink-0"
                 >
                   <Download className="w-4 h-4" /> DOWNLOAD PDF (FREE)

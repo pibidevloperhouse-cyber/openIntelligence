@@ -1,0 +1,218 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3976 >>
+stream
+0.06 0.09 0.16 rg BT /F2 20 Tf 1 0 0 1 56 786.0 Tm (GPU Scheduling - The Hidden Challenge of) Tj ET
+0.06 0.09 0.16 rg BT /F2 20 Tf 1 0 0 1 56 760.0 Tm (Scaling AI Infrastructure) Tj ET
+0 0.4 0.8 rg BT /F3 11.5 Tf 1 0 0 1 56 728.0 Tm (How engineering teams allocate GPU resources efficiently across multiple) Tj ET
+0 0.4 0.8 rg BT /F3 11.5 Tf 1 0 0 1 56 712.0 Tm (AI workloads.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 676.0 Tm (Introduction) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 656.0 Tm (Imagine an organization running multiple AI applications.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 636.0 Tm (One team is training an LLM, another is deploying a RAG chatbot, and a third is) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 621.0 Tm (running image-generation models.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 601.0 Tm (All these applications require GPU resources.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 581.0 Tm (But what happens when every application requests GPU capacity at the same time?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 561.0 Tm (Some workloads may remain in a queue, while other GPUs sit underutilized.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 541.0 Tm (This is where GPU Scheduling becomes an important part of modern AI infrastructure.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 513.0 Tm (What Exactly Is GPU Scheduling?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 493.0 Tm (GPU Scheduling is the process of allocating available GPU resources to AI and) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 478.0 Tm (machine learning workloads based on their requirements, priority, and available) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 463.0 Tm (capacity.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 443.0 Tm (Think of GPUs as a limited number of seats in a conference hall.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 423.0 Tm (Every participant needs a seat, but not everyone requires the same amount of space) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 408.0 Tm (or priority.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 388.0 Tm (A scheduler helps decide which workload gets access to which GPU and when.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 360.0 Tm (Why Is GPU Scheduling Important?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 340.0 Tm (Unlike traditional CPU-based workloads, AI workloads can require expensive and) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 325.0 Tm (limited GPU resources.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 305.0 Tm (Without proper scheduling, organizations may face:) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 285.0 Tm (- Underutilized GPUs) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 270.0 Tm (- Higher infrastructure costs) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 255.0 Tm (- Longer model training queues) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 240.0 Tm (- Slow AI inference responses) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 225.0 Tm (- Resource contention between teams) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 210.0 Tm (- Difficulty scaling AI applications) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 190.0 Tm (Effective GPU scheduling helps organizations use their available infrastructure more) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 175.0 Tm (efficiently.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 147.0 Tm (How Does GPU Scheduling Work?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 127.0 Tm (Consider an AI platform with eight available GPUs.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 107.0 Tm (Three different workloads are submitted:) Tj ET
+0.78 0.82 0.88 RG 0.5 w 56 42 m 539 42 l S
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 56 28 Tm (Open Intelligence  |  Infrastructure & Cloud  |  PiBi Technologies) Tj ET
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 497 28 Tm (Page 1 / 4) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 5136 >>
+stream
+0.94 0.96 0.98 rg 56 762.0 483 24 re f
+0.78 0.82 0.88 RG 0.6 w 56 762.0 220 24 re S
+0.06 0.09 0.16 rg BT /F2 10 Tf 1 0 0 1 64 770.0 Tm (AI workload) Tj ET
+0.78 0.82 0.88 RG 0.6 w 276 762.0 145 24 re S
+0.06 0.09 0.16 rg BT /F2 10 Tf 1 0 0 1 284 770.0 Tm (GPU requirement) Tj ET
+0.78 0.82 0.88 RG 0.6 w 421 762.0 118 24 re S
+0.06 0.09 0.16 rg BT /F2 10 Tf 1 0 0 1 429 770.0 Tm (Priority) Tj ET
+0.78 0.82 0.88 RG 0.6 w 56 738.0 220 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 64 746.0 Tm (Customer AI chatbot) Tj ET
+0.78 0.82 0.88 RG 0.6 w 276 738.0 145 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 284 746.0 Tm (2 GPUs) Tj ET
+0.78 0.82 0.88 RG 0.6 w 421 738.0 118 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 429 746.0 Tm (High) Tj ET
+0.78 0.82 0.88 RG 0.6 w 56 714.0 220 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 64 722.0 Tm (LLM training) Tj ET
+0.78 0.82 0.88 RG 0.6 w 276 714.0 145 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 284 722.0 Tm (4 GPUs) Tj ET
+0.78 0.82 0.88 RG 0.6 w 421 714.0 118 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 429 722.0 Tm (Medium) Tj ET
+0.78 0.82 0.88 RG 0.6 w 56 690.0 220 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 64 698.0 Tm (Batch image processing) Tj ET
+0.78 0.82 0.88 RG 0.6 w 276 690.0 145 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 284 698.0 Tm (2 GPUs) Tj ET
+0.78 0.82 0.88 RG 0.6 w 421 690.0 118 24 re S
+0.2 0.25 0.33 rg BT /F1 10 Tf 1 0 0 1 429 698.0 Tm (Low) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 670.0 Tm (The scheduler evaluates available resources, workload requirements, and priority) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 655.0 Tm (before allocating GPUs.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 635.0 Tm (When a workload finishes, its allocated resources become available for other) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 620.0 Tm (workloads.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 600.0 Tm (This process becomes more complex as the number of AI applications increases.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 572.0 Tm (Key GPU Scheduling Strategies) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 548.0 Tm (1. Priority-Based Scheduling) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 531.0 Tm (Critical workloads receive higher scheduling priority.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 511.0 Tm (For example, a customer-facing AI chatbot may need priority over a background model-) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 496.0 Tm (training job.) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 472.0 Tm (2. GPU Sharing) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 455.0 Tm (Multiple workloads share GPU resources where the hardware and serving framework) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 440.0 Tm (support it.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 420.0 Tm (This can improve utilization for smaller AI workloads.) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 396.0 Tm (3. GPU Partitioning) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 379.0 Tm (Technologies such as NVIDIA Multi-Instance GPU \(MIG\) can divide supported GPUs into) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 364.0 Tm (isolated hardware instances.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 344.0 Tm (This allows multiple suitable workloads to use the same physical GPU.) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 320.0 Tm (4. Queue-Based Scheduling) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 303.0 Tm (AI workloads wait in a queue until sufficient resources become available.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 283.0 Tm (This is particularly useful for model training and batch-processing jobs.) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 259.0 Tm (5. Distributed GPU Scheduling) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 242.0 Tm (Large AI models may require multiple GPUs across several machines.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 222.0 Tm (The scheduler must consider resource availability, network topology, and workload) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 207.0 Tm (requirements when placing these jobs.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 179.0 Tm (Technologies Used in GPU Scheduling) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 155.0 Tm (Infrastructure and orchestration:) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 138.0 Tm (- Kubernetes - Container and workload orchestration.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 123.0 Tm (- NVIDIA GPU Operator - GPU infrastructure management.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 108.0 Tm (- Kueue - Kubernetes-native workload queuing.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 93.0 Tm (- Volcano - Batch and AI workload scheduling.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 78.0 Tm (- Slurm - High-performance computing job scheduling.) Tj ET
+0.78 0.82 0.88 RG 0.5 w 56 42 m 539 42 l S
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 56 28 Tm (Open Intelligence  |  Infrastructure & Cloud  |  PiBi Technologies) Tj ET
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 497 28 Tm (Page 2 / 4) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4184 >>
+stream
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 786.0 Tm (AWS ecosystem:) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 769.0 Tm (- Amazon EC2 GPU Instances - GPU-powered compute.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 754.0 Tm (- Amazon EKS - Container orchestration.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 739.0 Tm (- Amazon SageMaker AI - Managed model training and inference.) Tj ET
+0.06 0.09 0.16 rg BT /F2 11 Tf 1 0 0 1 56 715.0 Tm (Monitoring and observability:) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 698.0 Tm (- NVIDIA DCGM Exporter) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 683.0 Tm (- Prometheus) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 668.0 Tm (- Grafana) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 653.0 Tm (- Amazon CloudWatch) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 625.0 Tm (What Should We Monitor?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 605.0 Tm (GPU infrastructure requires more than traditional CPU and memory monitoring.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 585.0 Tm (Engineering teams should track:) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 565.0 Tm (- GPU utilization) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 550.0 Tm (- GPU memory consumption) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 535.0 Tm (- GPU temperature and power usage) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 520.0 Tm (- Workload queue waiting time) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 505.0 Tm (- Model inference latency) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 490.0 Tm (- Cost per GPU workload) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 68 475.0 Tm (- GPU allocation efficiency) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 455.0 Tm (These metrics help identify whether expensive GPU resources are being used) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 440.0 Tm (effectively.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 412.0 Tm (Where Do DevOps and MLOps Engineers Fit In?) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 392.0 Tm (DevOps engineers manage GPU infrastructure, container environments, resource) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 377.0 Tm (allocation, and monitoring.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 357.0 Tm (MLOps engineers optimize model workloads, training jobs, inference performance, and) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 342.0 Tm (resource requirements.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 322.0 Tm (Together, they help organizations balance AI performance, infrastructure) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 307.0 Tm (availability, and operational costs.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 279.0 Tm (GPU Scheduling and FinOps) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 259.0 Tm (GPU scheduling is also an important part of AI FinOps.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 239.0 Tm (Imagine an organization paying for multiple GPUs while only a small portion of their) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 224.0 Tm (capacity is being used.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 204.0 Tm (By improving workload placement, resource sharing, and scheduling policies, teams) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 189.0 Tm (can reduce unnecessary infrastructure spending.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 169.0 Tm (The goal is not always to purchase more GPUs.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 149.0 Tm (Sometimes, the better solution is to use existing GPUs more efficiently.) Tj ET
+0.06 0.09 0.16 rg BT /F2 13.5 Tf 1 0 0 1 56 121.0 Tm (Final Thoughts) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 101.0 Tm (As AI workloads continue to grow, GPU availability and resource management are) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 86.0 Tm (becoming major infrastructure challenges.) Tj ET
+0.78 0.82 0.88 RG 0.5 w 56 42 m 539 42 l S
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 56 28 Tm (Open Intelligence  |  Infrastructure & Cloud  |  PiBi Technologies) Tj ET
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 497 28 Tm (Page 3 / 4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 821 >>
+stream
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 786.0 Tm (Building AI platforms is no longer just about deploying models.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 766.0 Tm (It is also about understanding how to allocate, monitor, and optimize the resources) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 751.0 Tm (that power those models.) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 731.0 Tm (The future of AI infrastructure is not just about having more GPUs. It's about using) Tj ET
+0.2 0.25 0.33 rg BT /F1 10.5 Tf 1 0 0 1 56 716.0 Tm (every GPU more intelligently.) Tj ET
+0.78 0.82 0.88 RG 0.5 w 56 42 m 539 42 l S
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 56 28 Tm (Open Intelligence  |  Infrastructure & Cloud  |  PiBi Technologies) Tj ET
+0.4 0.45 0.53 rg BT /F1 8.5 Tf 1 0 0 1 497 28 Tm (Page 4 / 4) Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000211 00000 n 
+0000000286 00000 n 
+0000000364 00000 n 
+0000000510 00000 n 
+0000004538 00000 n 
+0000004684 00000 n 
+0000009872 00000 n 
+0000010020 00000 n 
+0000014257 00000 n 
+0000014405 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+15278
+%%EOF
