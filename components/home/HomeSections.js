@@ -680,6 +680,7 @@ export function ApplySection() {
 const guideDetails = {
   cicd: { title: 'CI/CD for Data Engineering', pdfUrl: '/cicd.pdf', pdfName: 'CI-CD-Pipeline-for-Data-Engineering.pdf' },
   'rag-pipeline': { title: 'Real-Time RAG Data Pipeline', pdfUrl: '/rag-pipeline.pdf', pdfName: 'Real-Time-RAG-Data-Pipeline.pdf' },
+  'gpu-scheduling': { title: 'GPU Scheduling for AI Infrastructure', pdfUrl: '/gpu-scheduling.pdf', pdfName: 'GPU-Scheduling-for-AI-Infrastructure.pdf' },
   cloud: {
     title: 'Cloud & AI Infrastructure',
     subtitle: 'GPU Clusters • Edge • Modern DevOps',
@@ -801,7 +802,7 @@ export function EmpowerSection() {
 
         {/* ── 2. GUIDE TAB (Compact Cards with Guide Cover thumbnail) ───────── */}
         {activeTab === 'guide' && (
-          <div className="grid md:grid-cols-2 max-w-4xl mx-auto gap-8 mb-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto gap-8 mb-16">
             {/* CARD 1: CI/CD for Data Engineering (Click to open full-screen view) */}
             <AnimatedFadeIn delay={0.05} className="h-full">
               <div
@@ -891,6 +892,55 @@ export function EmpowerSection() {
                 </p>
                 <p className="text-white/80 text-sm leading-relaxed mb-6">
                   From streaming data to grounded answers: a production-ready 22-step pipeline with AWS mapping and checklist.
+                </p>
+
+                <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-xs text-white/70 font-semibold bg-white/10 px-2.5 py-1 rounded-full">
+                    Free PDF Download
+                  </span>
+                  <span className="text-sm font-bold text-[#2ec4b6] flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">
+                    Open Guide &rarr;
+                  </span>
+                </div>
+              </div>
+            </AnimatedFadeIn>
+
+            {/* CARD 3: GPU Scheduling for AI Infrastructure (Click to open full-screen view) */}
+            <AnimatedFadeIn delay={0.11} className="h-full">
+              <div
+                className="h-full bg-black/20 backdrop-blur-md border border-white/20 hover:border-[#2ec4b6] p-7 rounded-[2rem] hover:bg-black/40 hover:-translate-y-2 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)] transition-all duration-500 group flex flex-col text-left relative overflow-hidden cursor-pointer"
+              >
+                <button type="button" aria-label="Open GPU Scheduling for AI Infrastructure" onClick={() => setActiveGuide('gpu-scheduling')} className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
+                <div className="absolute top-0 right-0 w-48 h-48 bg-[#2ec4b6]/10 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:bg-[#2ec4b6]/25 transition-all duration-700"></div>
+
+                <div className="w-full h-44 bg-slate-950/60 rounded-2xl overflow-hidden mb-5 flex items-center justify-center p-2.5 border border-white/10 group-hover:border-[#2ec4b6]/50 transition-all duration-300 shadow-inner relative">
+                  <img
+                    src="/gpu-scheduling-cover.jpg"
+                    alt="GPU Scheduling – The Hidden Challenge of Scaling AI Infrastructure"
+                    className="h-full w-auto max-w-full object-contain rounded-lg shadow-lg group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-2.5">
+                    <span className="text-xs font-semibold text-white bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20 flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5 text-[#2ec4b6]" /> Click to Open Full Guide
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider rounded-full bg-[#2ec4b6]/20 text-[#2ec4b6] border border-[#2ec4b6]/40 flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" /> E-Book & Guide
+                  </span>
+                  <span className="text-xs text-white/60 font-medium">6 PAGES</span>
+                </div>
+
+                <h4 className="font-extrabold text-xl mb-2 text-white group-hover:text-[#2ec4b6] transition-colors leading-snug">
+                  GPU Scheduling for AI Infrastructure
+                </h4>
+                <p className="text-xs text-[#2ec4b6] font-bold mb-3 tracking-wide">
+                  AI Infra | Scheduling | Resource Utilization | Scale
+                </p>
+                <p className="text-white/80 text-sm leading-relaxed mb-6">
+                  A practical guide to allocating, monitoring and optimizing GPU resources across AI workloads with AWS mapping and checklist.
                 </p>
 
                 <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
@@ -1332,6 +1382,368 @@ export function EmpowerSection() {
                 <a
                   href="/rag-pipeline.pdf"
                   download="Real-Time-RAG-Data-Pipeline.pdf"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-blue-600 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95 shrink-0"
+                >
+                  <Download className="w-4 h-4" /> DOWNLOAD PDF (FREE)
+                </a>
+              </div>
+            </div>
+          </>
+          ) : activeGuide === 'gpu-scheduling' ? (
+          <>
+            {/* ── TOP SECTION (Matching CI/CD & RAG Reader Layout) ────────── */}
+            <div>
+              <h1 id="guide-reader-title" className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 mb-8 tracking-tight leading-tight">
+                GPU Scheduling – The Hidden Challenge of Scaling AI Infrastructure
+              </h1>
+
+              <div className="grid md:grid-cols-12 gap-8 lg:gap-14 items-start">
+                {/* Left Column: Book Cover Thumbnail */}
+                <div className="md:col-span-5 flex flex-col items-center sm:items-start">
+                  <div className="w-full max-w-[320px] rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-950">
+                    <img
+                      src="/gpu-scheduling-cover.jpg"
+                      alt="GPU Scheduling – The Hidden Challenge of Scaling AI Infrastructure"
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <div className="mt-4 text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                    DEVOPS / MLOPS / FINOPS &nbsp;•&nbsp; PiBi Technologies
+                  </div>
+                </div>
+
+                {/* Right Column: Social Actions, Summary & Download Button */}
+                <div className="md:col-span-7 flex flex-col justify-start">
+                  {/* Like & Bookmark Buttons */}
+                  <div className="flex items-center gap-3 mb-6">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLiked(!liked);
+                        setLikeCount((prev) => (liked ? prev - 1 : prev + 1));
+                      }}
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold border transition-all ${liked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                    >
+                      <ThumbsUp className={`w-4 h-4 ${liked ? 'fill-[#0066cc]' : ''}`} />
+                      <span>LIKE</span>
+                      <span className="text-slate-400 font-normal">({likeCount})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setBookmarked(!bookmarked)}
+                      className={`p-2.5 rounded-lg border transition-all ${bookmarked
+                          ? 'bg-blue-50 text-[#0066cc] border-[#0066cc]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      title="Bookmark Guide"
+                    >
+                      <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[#0066cc]' : ''}`} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(window.location.href);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                      className="text-xs font-semibold text-slate-500 hover:text-slate-800 transition-colors ml-auto"
+                    >
+                      {copied ? '✓ Link Copied!' : 'Share'}
+                    </button>
+                  </div>
+
+                  {/* Excerpt paragraphs extracted directly from the PDF */}
+                  <div className="space-y-4 text-slate-700 text-base md:text-lg leading-relaxed">
+                    <p>
+                      A chatbot, an LLM training job and a batch image pipeline may all compete for limited GPU capacity. Even when enough GPUs exist in total, memory, topology and workload placement can prevent a job from starting.
+                    </p>
+                    <p>
+                      A scheduler places workloads on available resources according to requests, priority and policy. Queues, quotas and capacity planning help teams balance <strong>responsiveness, fairness and cost</strong>.
+                    </p>
+                    <p className="text-slate-600 text-sm md:text-base border-l-4 border-emerald-500 pl-4 py-1 bg-slate-50 rounded-r-lg">
+                      <strong>Three outcomes:</strong> Isolation between competing workloads, predictable service performance, and efficient use of paid GPU capacity.
+                    </p>
+                  </div>
+
+                  {/* Free Download Label + Blue Download Button */}
+                  <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div>
+                      <div className="text-xs text-slate-500 font-semibold mb-2">Free download</div>
+                      <a
+                        href="/gpu-scheduling.pdf"
+                        download="GPU-Scheduling-for-AI-Infrastructure.pdf"
+                        className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-[#0052a3] text-white font-extrabold text-sm rounded-lg shadow-md transition-all hover:scale-105 active:scale-95 uppercase tracking-wider"
+                      >
+                        <Download className="w-4 h-4" /> DOWNLOAD PDF
+                      </a>
+                    </div>
+
+                    <div className="sm:self-end">
+                      <a
+                        href="/gpu-scheduling.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-lg border border-slate-300 transition-all"
+                      >
+                        <FileText className="w-4 h-4" /> Read Online
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── BOTTOM SECTION (Full 6-Page PDF Breakdown) ──────────────── */}
+            <div className="pt-10 border-t border-slate-200 space-y-10">
+              {/* Example Workload Plan (Page 2) */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200">
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 mb-3">
+                  Example Workload Plan
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 mb-5">
+                  These are illustrative requests, not hardware sizing recommendations.
+                </p>
+                <div className="grid sm:grid-cols-3 gap-4 text-sm">
+                  <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-emerald-600 block text-xs uppercase font-extrabold mb-1">2 GPUs</span>
+                    <span className="font-bold text-slate-900 block">Customer chatbot</span>
+                    <span className="text-slate-600 text-xs">Latency-sensitive</span>
+                  </div>
+                  <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-[#0066cc] block text-xs uppercase font-extrabold mb-1">4 GPUs</span>
+                    <span className="font-bold text-slate-900 block">LLM training</span>
+                    <span className="text-slate-600 text-xs">Long-running</span>
+                  </div>
+                  <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-indigo-600 block text-xs uppercase font-extrabold mb-1">2 GPUs</span>
+                    <span className="font-bold text-slate-900 block">Batch image processing</span>
+                    <span className="text-slate-600 text-xs">Deadline-based</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Practical Guide Overview + Step 1 & Step 2 */}
+              <div>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-950 mb-3">
+                  The GPU Scheduling for AI Infrastructure Guide includes:
+                </h2>
+                <p className="italic text-slate-600 text-base md:text-lg leading-relaxed mb-8">
+                  A practical guide to allocating, monitoring and optimizing GPU resources across AI workloads — workload planning, reference architecture, AWS and open-source mapping, and a production-readiness checklist.
+                </p>
+
+                {/* Step 1: Scheduling strategies (Page 3) */}
+                <h3 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Step 1</span>
+                  Scheduling Strategies
+                </h3>
+                <div className="space-y-5 text-base md:text-lg text-slate-700 leading-relaxed mb-10">
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">01 Priority-based scheduling:</strong>{' '}
+                      Prioritize latency-sensitive inference over flexible batch work. Define quotas and starvation prevention. Priority does not create capacity.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">02 GPU sharing:</strong>{' '}
+                      Share suitable GPUs only when workloads and the runtime support it. Measure contention and latency before expanding sharing.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">03 GPU partitioning:</strong>{' '}
+                      NVIDIA MIG can create hardware-isolated instances on supported GPUs. Match partition sizes to model memory and compute needs.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">04 Queue-based scheduling:</strong>{' '}
+                      Queue batch jobs until sufficient resources are available. Set deadlines, concurrency limits and fair-sharing policies.
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-emerald-500 text-2xl font-black shrink-0 leading-none mt-1">•</span>
+                    <div>
+                      <strong className="text-slate-900 font-bold">05 Distributed scheduling:</strong>{' '}
+                      For multi-GPU jobs, consider placement, interconnects, memory and the need to allocate multiple resources together.
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 2: Build the workflow (Page 4) */}
+                <h3 className="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Step 2</span>
+                  Build the Workflow
+                </h3>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[
+                    ['1. Profile the workload', 'Measure GPU memory, compute, concurrency, duration and latency requirements using representative inputs.'],
+                    ['2. Define requests and policies', 'Set resource requests, priorities, team quotas and queue rules. Plan checkpointing before allowing training preemption.'],
+                    ['3. Configure scheduling', 'On Kubernetes, use GPU Operator for supported GPU components and evaluate Kueue or Volcano for queued workloads.'],
+                    ['4. Run a controlled trial', 'Submit inference and batch jobs together. Observe placement, waiting time and whether latency targets are met.'],
+                    ['5. Tune and review', 'Adjust requests and policies using observed demand. Add capacity only when existing capacity cannot meet requirements.'],
+                  ].map(([title, body]) => (
+                    <div key={title} className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <h4 className="font-bold text-slate-900 mb-2 text-base">{title}</h4>
+                      <p className="text-sm text-slate-600 leading-relaxed">{body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Step 3: Reference architecture (Page 5) */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
+                <h3 className="text-xl font-black text-slate-900 flex items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Step 3</span>
+                  Reference Architecture
+                </h3>
+
+                {/* Visual Flow Matching Page 5 Diagram */}
+                <div className="space-y-3 max-w-3xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="rounded-xl bg-slate-900 text-white px-4 py-3.5 shadow-sm">
+                      <div className="font-bold text-sm">Inference</div>
+                      <div className="text-xs text-slate-300 mt-0.5">Low latency</div>
+                    </div>
+                    <div className="rounded-xl bg-slate-900 text-white px-4 py-3.5 shadow-sm">
+                      <div className="font-bold text-sm">Training</div>
+                      <div className="text-xs text-slate-300 mt-0.5">Multi-GPU</div>
+                    </div>
+                    <div className="rounded-xl bg-slate-900 text-white px-4 py-3.5 shadow-sm">
+                      <div className="font-bold text-sm">Batch</div>
+                      <div className="text-xs text-slate-300 mt-0.5">Deadline-based</div>
+                    </div>
+                  </div>
+                  <div className="text-center text-emerald-600 font-black text-lg leading-none">&darr;</div>
+                  <div className="rounded-xl bg-slate-900 text-white px-5 py-3.5 shadow-sm">
+                    <div className="font-bold text-sm">Queue + scheduling policy</div>
+                    <div className="text-xs text-slate-300 mt-0.5">Priority / quotas / placement / available capacity</div>
+                  </div>
+                  <div className="text-center text-emerald-600 font-black text-lg leading-none">&darr;</div>
+                  <div className="rounded-xl bg-slate-900 text-white px-5 py-3.5 shadow-sm">
+                    <div className="font-bold text-sm">GPU compute pool</div>
+                    <div className="text-xs text-slate-300 mt-0.5">Supported GPU nodes / optional sharing or partitioning</div>
+                  </div>
+                  <div className="text-center text-emerald-600 font-black text-lg leading-none">&darr;</div>
+                  <div className="rounded-xl bg-slate-900 text-white px-5 py-3.5 shadow-sm">
+                    <div className="font-bold text-sm">Observability + feedback</div>
+                    <div className="text-xs text-slate-300 mt-0.5">GPU metrics / queue time / inference latency / cost</div>
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6 pt-2">
+                  <div>
+                    <h4 className="font-bold text-slate-900 mb-1.5">How to read this architecture</h4>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      Workloads enter a queue, scheduling policies select eligible work, and available GPU nodes run it. Monitoring informs future capacity and policy decisions.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900 mb-1.5">Control plane vs runtime</h4>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      Scheduling determines placement and admission. Runtime monitoring shows whether the workload actually meets performance targets. Both are needed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 4: Technology Mapping & Monitor/Optimize (Page 6) */}
+              <div className="p-6 md:p-8 rounded-2xl bg-slate-50 border border-slate-200 space-y-6">
+                <h3 className="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                  <Cloud className="w-5 h-5 text-[#0066cc]" /> Step 4 · AWS & Open-Source Technology Mapping
+                </h3>
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3.5 text-xs md:text-sm">
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">AWS Compute</span>
+                    <span className="font-semibold text-slate-800">EC2 GPU instances & EKS</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Managed AI</span>
+                    <span className="font-semibold text-slate-800">Amazon SageMaker AI</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">GPU Runtime</span>
+                    <span className="font-semibold text-slate-800">NVIDIA GPU Operator</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Queued Scheduling</span>
+                    <span className="font-semibold text-slate-800">Kueue or Volcano</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Telemetry</span>
+                    <span className="font-semibold text-slate-800">DCGM Exporter</span>
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+                    <span className="text-slate-500 block text-[11px] uppercase font-bold mb-1">Observability</span>
+                    <span className="font-semibold text-slate-800">Prometheus & Grafana</span>
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-slate-200">
+                  <h4 className="font-bold text-slate-900 mb-1.5">Monitor and optimize</h4>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    Track GPU utilization, memory usage, queue time, inference latency, job completion time and cost per workload. Compare cost and service targets before changing capacity.
+                  </p>
+                </div>
+              </div>
+
+              {/* Production-Readiness Checklist (Page 6) */}
+              <div className="p-6 md:p-8 rounded-2xl bg-blue-50/70 border border-blue-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Production-Readiness Checklist
+                </h3>
+                <div className="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Workload requirements and priorities are documented.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Quotas and queue policies prevent resource monopolization.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>GPU sharing or partitioning is validated on supported hardware.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Latency and queue-time targets are monitored.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Training jobs have a recovery or checkpoint strategy.</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-emerald-600 font-bold text-base">✓</span>
+                    <span>Capacity and cost per workload are reviewed regularly.</span>
+                  </div>
+                </div>
+                <p className="mt-4 pt-3 border-t border-blue-200/70 text-xs sm:text-sm font-semibold text-slate-800">
+                  Remember: allocate the right resources to the right workload at the right time.
+                </p>
+              </div>
+
+              {/* Bottom Download Card */}
+              <div className="p-8 rounded-3xl bg-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <h4 className="text-xl font-bold mb-1">Get the Complete 6-Page PDF Reference</h4>
+                  <p className="text-slate-300 text-sm">Download the full practical guide, scheduling strategies, reference architecture, technology mapping, and checklist.</p>
+                </div>
+                <a
+                  href="/gpu-scheduling.pdf"
+                  download="GPU-Scheduling-for-AI-Infrastructure.pdf"
                   className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 bg-[#0066cc] hover:bg-blue-600 text-white font-extrabold text-sm rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95 shrink-0"
                 >
                   <Download className="w-4 h-4" /> DOWNLOAD PDF (FREE)
